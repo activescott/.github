@@ -2,12 +2,16 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "description": [
     "The shared Renovate preset for repos in the activescott account. A repo extends it with \"github>activescott/.github\" and keeps its own packageRules in its renovate.json. It mirrors ping-poet/.github, which the ping-poet repos extend. Policy: Scott's 2026-11-07 decisions on ping-poet/dreamwright#748, with a 3-day minimum release age (2026-11-09).",
-    "This repo is public on purpose: Mend's hosted app can't read a private preset from another account."
+    "This repo is public on purpose: Mend's hosted app can't read a private preset from another account.",
+    "Renovate assigns its pull requests to olyapop, the assistant that updates and merges them once Scott approves; a repo that wants a different assignee sets `assignees` in its own renovate.json, which replaces this one (job-accelerator will, for Jane Brown)."
   ],
   "extends": [
     "config:recommended"
   ],
   "timezone": "America/Los_Angeles",
+  "assignees": [
+    "olyapop"
+  ],
   "minimumReleaseAge": "3 days",
   "internalChecksFilter": "strict",
   "prConcurrentLimit": 5,
